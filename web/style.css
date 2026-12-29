@@ -6,12 +6,11 @@ header,footer,.line,.actions,.brand,button,.selection label{display:flex;align-i
 header,footer,.line{justify-content:space-between}
 header{height:80px;border-bottom:1px solid;border-image:var(--glow) 1}
 .brand{font-size:20px;letter-spacing:-.7px;gap:8px;font-weight:720}
-.brand span,.note,footer,p,details,header>a,#current,#matches,#selected,.duration,small{color:var(--muted)}
+.brand span,.note,footer,p,details,#current,#matches,#selected,.duration,small{color:var(--muted)}
 .brand span{font-weight:420}
 a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 a:hover,summary:hover{color:var(--accent)}
-header>a{font-size:14px;color:var(--accent)}
-@media(max-width:420px){header{height:auto!important;min-height:72px;padding:12px 0;gap:4px}header>a{font-size:13px}}
+@media(max-width:420px){header{height:auto!important;min-height:72px;padding:12px 0;gap:4px}}
 #intro{margin:56px 0 30px}
 .eyebrow{font-size:12px;letter-spacing:1.9px;color:var(--accent);font-weight:650;text-transform:uppercase}
 .dot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:5px}
@@ -76,6 +75,7 @@ summary{cursor:pointer;color:var(--ink);font-weight:550}
 footer{margin-top:28px;border-top:1px solid var(--line);padding:16px 0 30px;gap:0 16px}
 footer a{color:var(--ink)}
 .promo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%;margin:0 0 12px;gap:6px 16px;padding:14px 18px;background:var(--panel);color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:12px}
+.promo>span:nth-child(2){flex:1 1 340px}
 .promo strong{color:var(--ink);font-size:16px;letter-spacing:-.3px}
 .promo small{display:inline;color:var(--neon);margin-left:6px}
 .promo b{color:var(--accent);font-weight:600}

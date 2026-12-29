@@ -1,6 +1,6 @@
 # Genuinote Report
 
-**[Step-by-step guide with pictures](https://jussirantala.github.io/genuinote-report/guide/)** · **[Open the scanner →](https://jussirantala.github.io/genuinote-report/)**
+**[Open the scanner →](https://jussirantala.github.io/genuinote-report/)**
 
 No installation or account. Use a current desktop browser.
 

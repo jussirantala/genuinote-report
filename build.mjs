@@ -1,10 +1,7 @@
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 
-await mkdir('dist/guide', { recursive: true });
-for (const name of ['index.html', 'guide.css', 'choose.png', 'results.png', 'select.png']) {
-  await copyFile('web/guide/' + name, 'dist/guide/' + name);
-}
+await mkdir('dist', { recursive: true });
 for (const name of ['index.html', 'style.css', 'app.js', 'inference.js', 'analysis.js', 'files.js', 'report.js', 'mark.svg', 'credits.txt']) {
   await copyFile('web/' + name, 'dist/' + name);
 }
