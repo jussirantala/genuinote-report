@@ -8,12 +8,16 @@
   <title>Genuinote Report · Scan a music folder</title>
   <meta name="description" content="Check your own music files for AI generation signals in your browser. Scan a folder and save a private, searchable report. No audio uploads.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <header>
     <div class="brand"><img src="mark.svg" alt="" width="34" height="34">Genuinote <span>Report</span></div>
+    <button id="share" type="button" class="online" title="Copy the scanner link" aria-label="Share: copy the scanner link" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>
+      <span aria-live="polite">Share</span>
+    </button>
   </header>
   <main>
     <section id="intro" class="online">

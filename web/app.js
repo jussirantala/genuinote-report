@@ -3,6 +3,24 @@ import { collect, digest, removeOriginal, matches } from './files.js';
 import { report, snapshot } from './report.js';
 
 const $ = id => document.getElementById(id);
+
+const share = $('share');
+const shareLabel = share.querySelector('span');
+let resetShare;
+share.onclick = async () => {
+  const url = 'https://kizlab.fi/genuinote';
+  clearTimeout(resetShare);
+  shareLabel.textContent = 'Share';
+  try {
+    await navigator.clipboard.writeText(url);
+    shareLabel.textContent = 'Copied!';
+    resetShare = setTimeout(() => { shareLabel.textContent = 'Share'; }, 2200);
+  } catch {
+    window.prompt('Copy this link to share the scanner:', url);
+  }
+};
+share.disabled = false;
+
 let rows = [];
 let originals = new Map();
 let root = null;

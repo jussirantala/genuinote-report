@@ -8,6 +8,9 @@ header{height:80px;border-bottom:1px solid;border-image:var(--glow) 1}
 .brand{font-size:20px;letter-spacing:-.7px;gap:8px;font-weight:720}
 .brand span,.note,footer,p,details,#current,#matches,#selected,.duration,small{color:var(--muted)}
 .brand span{font-weight:420}
+#share{min-width:110px;gap:8px;padding:10px 12px;color:var(--accent);border-color:var(--line)}
+#share svg{width:18px;height:18px}
+@media(max-width:380px){#share{min-width:79px;padding:10px 7px}#share svg{display:none}}
 a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 a:hover,summary:hover{color:var(--accent)}
 @media(max-width:420px){header{height:auto!important;min-height:72px;padding:12px 0;gap:4px}}
