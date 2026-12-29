@@ -1,0 +1,16 @@
+Genuinote Report · Created by @jussi.kiz (DJ J-Kiz)
+KizLab Tampere · https://kizlab.fi/
+Virada Studio · https://virada.studio/
+https://github.com/jussirantala/genuinote-report
+
+Independent library scanner. Not an official release of the Genuinote project.
+
+Genuinote model v0.1.0 by Boaz Cohen (BoazCohenJ)
+https://github.com/BoazCohenJ/Genuinote
+https://huggingface.co/Boazcohen/genuinote/tree/72118840b69da29f2c0f45768c41710576ec38df
+Unmodified ONNX weights licensed under Apache License 2.0; see Apache-2.0.txt.
+Training material retains its own licenses and is not included.
+
+ONNX Runtime Web 1.31.1 by Microsoft
+https://github.com/microsoft/onnxruntime
+See ort-license.txt and ort-notices.txt in this directory.

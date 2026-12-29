@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Genuinote Report · Scan a music folder</title>
+  <meta name="description" content="Check your own music files for AI generation signals in your browser. Scan a folder and save a private, searchable report. No audio uploads.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" alt="" width="34" height="34">Genuinote <span>Report</span></div>
+    <a class="online" href="guide/" target="_blank" rel="noopener">How to use it ↗</a>
+  </header>
+  <main>
+    <section id="intro" class="online">
+      <div class="eyebrow"><span class="dot"></span> Local audio analysis</div>
+      <h1>Check your music for<br><em>AI generation signals.</em></h1>
+      <p>Pick a folder, including its subfolders. Get a searchable report without uploading your music or installing anything.</p>
+    </section>
+    <section class="panel online" id="picker" aria-label="Scan local audio">
+      <svg class="wave" id="wave" viewBox="0 0 480 140" aria-hidden="true"><defs><linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="20" x2="450"><stop stop-color="#ff2ec4"/><stop offset=".35" stop-color="#ff2ec4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+      <div class="actions">
+        <button id="folder" class="primary" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11zM3 11h18"/></svg>Choose folder</button>
+        <button id="files" disabled>Choose files</button>
+      </div>
+      <input id="directory" type="file" webkitdirectory multiple hidden>
+      <input id="individual" type="file" multiple hidden>
+      <p>Scanning starts automatically. Your browser may say “Upload” when you select a folder. Files stay on this device.</p>
+      <noscript>Enable JavaScript to run the scanner on this device.</noscript>
+    </section>
+    <section class="panel online" id="progress" hidden>
+      <div class="line"><strong id="step"></strong><button id="stop">Stop scan</button></div>
+      <progress id="bar" aria-label="Scan progress"></progress>
+      <div id="current"></div>
+    </section>
+    <p id="status" role="status" class="online"></p>
+    <section id="report" hidden>
+      <div class="line">
+        <div><h2 id="heading">Scan report</h2><p id="summary"></p></div>
+        <div class="actions online"><button id="save" class="primary">Save report</button><button id="csv">Save spreadsheet (CSV)</button><button id="again">New scan</button></div>
+      </div>
+      <div id="totals" aria-label="Filter by signal"></div>
+      <div class="line tools">
+        <input id="search" type="search" aria-label="Search filenames and folders" placeholder="Search files or folders…">
+        <span id="matches" role="status"></span>
+      </div>
+      <p class="online note" id="access"></p>
+      <div class="online line selection" id="selection" hidden>
+        <label><input id="selectAll" type="checkbox">Select all matching</label>
+        <span id="selected"></span>
+        <button id="remove" class="danger" disabled>Delete selected</button>
+      </div>
+      <div id="rows"></div>
+      <p class="note">Click a filename to see which parts were checked. Each label is based on the average signal across four samples, not a vote. Copies count separately.</p>
+      <p class="online note">Save report downloads a searchable HTML file. Both downloads include all results and relative paths, even when filtered. Keep them private.</p>
+    </section>
+    <dialog id="confirm" class="online" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Delete selected files?</h2>
+      <p><strong>This can bypass the Trash or Recycle Bin.</strong> Original files will be removed from this folder, not just from the report. Synced changes may affect other devices. Back up your music first.</p>
+      <p>Check every path. A detector signal can be wrong.</p>
+      <ol id="paths"></ol>
+      <label>Type <strong>DELETE</strong> to confirm
+        <input type="text" autocomplete="off" spellcheck="false" id="verify">
+      </label>
+      <div class="actions"><button id="cancel" autofocus>Cancel</button><button class="danger" id="commit" disabled>Delete permanently</button></div>
+    </dialog>
+    <aside>
+      <strong>A signal is not proof.</strong> Genuinote can flag human recordings and miss generated music. It cannot reliably identify AI-assisted edits, specific generators or who made a track. Don’t use it to accuse an artist.
+    </aside>
+    <details>
+      <summary>Which files can I scan?</summary>
+      <p>Use a current desktop browser. MP3, WAV, FLAC, M4A, AAC, Ogg and other formats depend on your browser’s decoder. Choose files if folder selection is unavailable. Use only music you have permission to analyse.</p>
+      <p>To avoid misleading results, files under 50 seconds, mixes of 10 minutes or more, files over 100 MiB, unreadable audio and tracks with a very quiet excerpt are listed as not scored. Other file types are ignored.</p>
+    </details>
+    <details>
+      <summary>Can I delete files?</summary>
+      <p>Use Choose folder in a supported desktop browser, such as Chrome or Edge. First scan with read access. Select files individually or select all matching the current search and signal filter. Changing a filter clears selection. Only after you review the paths and confirm does the page request write permission. If the browser denies it, no files are removed.</p>
+      <p>Deletion can be permanent. Only select files you have checked yourself. Keep backups. Avoid changing or syncing the folder during deletion. Choose files, unsupported browsers and saved reports are read-only.</p>
+    </details>
+    <details>
+      <summary>How does the detector work?</summary>
+      <p>Genuinote v0.1.0 examines four separate 10-second excerpts spread across the inner 80% of each track. Expand a result to see when they start. A low signal does not establish that a song is human-made. Mastering, genre, compression and new generations of music models can affect results.</p>
+      <p class="online">This page loads the model and runtime (about 26 MB before compression) from GitHub Pages when you start. Files are read one at a time in this browser. There is no analytics service, account or audio upload. Keep this tab open while scanning.</p>
+    </details>
+  </main>
+  <footer>
+    <a class="studio" href="https://virada.studio/" target="_blank" rel="noopener noreferrer">
+      <span><strong>Virada Studio</strong> <small>Coming soon</small></span>
+      <span>Keep the vocal. Switch the beat. DJ software for live remixing.</span>
+      <b>Explore Virada Studio ↗</b>
+    </a>
+    <p>Created by <a href="https://www.instagram.com/jussi.kiz/" target="_blank" rel="noopener">@jussi.kiz (DJ J-Kiz)</a> · <a href="https://kizlab.fi/" target="_blank" rel="noopener">KizLab Tampere ↗</a></p>
+    <p>Independent project · <a href="https://github.com/BoazCohenJ/Genuinote" target="_blank" rel="noopener">Genuinote model by Boaz Cohen</a><span class="online"> · <a href="credits.txt">Credits</a> · <a href="https://github.com/jussirantala/genuinote-report">GitHub</a></span></p>
+  </footer>
+</body>
+</html>

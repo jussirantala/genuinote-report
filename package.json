@@ -1,0 +1,13 @@
+{
+  "name": "genuinote-report",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "author": "@jussi.kiz (DJ J-Kiz)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "onnxruntime-web": "1.31.1" }
+}

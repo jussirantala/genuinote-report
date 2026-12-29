@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.onnx
+*.mp3
+*.flac
+*.m4a
+*.wav
+*.aif*
+*.csv
+genuinote-report-*.html
+.env*
