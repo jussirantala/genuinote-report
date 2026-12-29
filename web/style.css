@@ -75,11 +75,11 @@ details p{max-width:780px}
 summary{cursor:pointer;color:var(--ink);font-weight:550}
 footer{margin-top:28px;border-top:1px solid var(--line);padding:16px 0 30px;gap:0 16px}
 footer a{color:var(--ink)}
-.studio{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%;margin:0 0 12px;gap:6px 16px;padding:14px 18px;background:var(--panel);color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:12px}
-.studio strong{color:var(--ink);font-size:16px;letter-spacing:-.3px}
-.studio small{display:inline;color:var(--neon);margin-left:6px}
-.studio b{color:var(--accent);font-weight:600}
-.studio:hover{border-color:var(--accent);color:var(--ink)}
+.promo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%;margin:0 0 12px;gap:6px 16px;padding:14px 18px;background:var(--panel);color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:12px}
+.promo strong{color:var(--ink);font-size:16px;letter-spacing:-.3px}
+.promo small{display:inline;color:var(--neon);margin-left:6px}
+.promo b{color:var(--accent);font-weight:600}
+.promo:hover{border-color:var(--accent);color:var(--ink)}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(570px,95vw);padding:26px}
 dialog::backdrop{background:#000b}
 dialog p strong{color:var(--pink)}
