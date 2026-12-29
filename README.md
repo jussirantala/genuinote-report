@@ -26,7 +26,7 @@ Files shorter than 50 seconds, at least 10 minutes long, over 100 MiB, unreadabl
 
 ## Credits
 
-Created by **[@jussi.kiz (DJ J-Kiz)](https://www.instagram.com/jussi.kiz/)** · [KizLab Tampere](https://kizlab.fi/)
+Created by **[@jussi.kiz](https://www.instagram.com/jussi.kiz/) ([DJ J-Kiz](https://soundcloud.com/j-kiz))** · [KizLab Tampere](https://kizlab.fi/)
 
 Independent project using [Genuinote by Boaz Cohen](https://github.com/BoazCohenJ/Genuinote). The [unmodified model](https://huggingface.co/Boazcohen/genuinote) is licensed under Apache 2.0. [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) runs inference. Third-party notices and licenses ship with the website. No training material, music or reports are included.
 
