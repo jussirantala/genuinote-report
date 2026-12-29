@@ -20,13 +20,14 @@
     <section id="intro" class="online">
       <div class="eyebrow"><span class="dot"></span> Local audio analysis</div>
       <h1>Check your music for<br><em>AI generation signals.</em></h1>
-      <p>Pick a folder, including its subfolders. Get a searchable report without uploading your music or installing anything.</p>
+      <p id="privacy"><strong>Scanning runs locally in your browser.</strong> The scanner never uploads your music, filenames, folder paths or results.</p>
+      <p>Choose a folder to get a searchable report for it and its subfolders. No installation needed.</p>
     </section>
     <section class="panel online" id="picker" aria-label="Scan local audio">
       <svg class="wave" id="wave" viewBox="0 0 480 140" aria-hidden="true"><defs><linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="20" x2="450"><stop stop-color="#ff2ec4"/><stop offset=".35" stop-color="#ff2ec4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
       <div class="actions">
-        <button id="folder" class="primary" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11zM3 11h18"/></svg>Choose folder</button>
-        <button id="files" disabled>Choose files</button>
+        <button id="folder" class="primary" aria-describedby="privacy" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11zM3 11h18"/></svg>Choose folder</button>
+        <button id="files" aria-describedby="privacy" disabled>Choose files</button>
       </div>
       <input id="directory" type="file" webkitdirectory multiple hidden>
       <input id="individual" type="file" multiple hidden>
