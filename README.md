@@ -22,7 +22,7 @@ A strong or possible signal is **not proof** of AI generation. A low signal is n
 
 The browser decodes at 32 kHz. We average channels to mono and run four separate ten-second excerpts across the inner 80% of a recording. The mean raw model output is compared with the [published thresholds](https://huggingface.co/Boazcohen/genuinote/blob/72118840b69da29f2c0f45768c41710576ec38df/config.json), not converted to an authorship probability. Each file counts separately.
 
-Files shorter than 50 seconds, at least 10 minutes long, over 100 MiB, unreadable, or containing a sampled excerpt below −65 dB RMS are not scored. These conservative exclusions differ from the original scanner. Audio format support depends on the browser. Files over the size limit and files that cannot be read are never deletion candidates.
+Files shorter than 50 seconds, at least 10 minutes long, over 100 MiB, unreadable, read only in part by the browser (MP3s that switch between stereo and mono), or containing a sampled excerpt below −65 dB RMS are not scored. These conservative exclusions differ from the original scanner. Audio format support depends on the browser. Files over the size limit and files that cannot be read are never deletion candidates.
 
 ## Credits
 

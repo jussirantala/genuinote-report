@@ -1,4 +1,4 @@
-import { RATE, TYPES, LIMIT, LABEL, time, csv, prepare, assess } from './analysis.js';
+import { RATE, TYPES, LIMIT, LABEL, time, csv, prepare, assess, mp3Seconds } from './analysis.js';
 import { collect, digest, removeOriginal, matches } from './files.js';
 import { report, snapshot } from './report.js';
 
@@ -157,7 +157,12 @@ async function inspect(item, decoder, worker) {
       const hash = await digest(bytes);
       originals.set(row, { ...item, size:file.size, modified:file.lastModified, hash });
     }
+    const whole = /\.mp3$/i.test(item.path) ? mp3Seconds(bytes) : 0;
     const audio = await decoder.decodeAudioData(bytes);
+    if (whole > audio.duration + 2) {
+      row.reason = 'Only part of the file could be read. It may switch between stereo and mono';
+      return row;
+    }
     row.seconds = audio.duration;
     prepared = prepare(audio);
   } catch {

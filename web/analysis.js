@@ -33,6 +33,32 @@ export function prepare(buffer) {
   return { clips, times: positions.map(n => n / RATE) };
 }
 
+const KBITS = [[8,16,24,32,40,48,56,64,80,96,112,128,144,160], [32,40,48,56,64,80,96,112,128,160,192,224,256,320]];
+
+// How long an MP3 is by its frames. Browsers stop without an error where it switches between stereo and mono.
+export function mp3Seconds(bytes) {
+  const b = new Uint8Array(bytes);
+  function frame(p) {
+    if (b[p] !== 0xff || (b[p + 1] & 0xe6) !== 0xe2) return;
+    const version = b[p + 1] >> 3 & 3, first = version === 3;
+    const kbits = KBITS[+first][(b[p + 2] >> 4) - 1];
+    const rate = [44100, 48000, 32000][b[p + 2] >> 2 & 3] / (first ? 1 : version === 2 ? 2 : 4);
+    if (version === 1 || !kbits || !rate) return;
+    return { size: Math.floor((first ? 144000 : 72000) * kbits / rate) + (b[p + 2] >> 1 & 1), seconds: (first ? 1152 : 576) / rate };
+  }
+  const tag = b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33;
+  let p = tag ? 10 + (b[6] << 21 | b[7] << 14 | b[8] << 7 | b[9]) : 0, seconds = 0;
+  while (p < b.length) {
+    const f = frame(p);
+    // A frame counts when another one follows it, or damaged bytes could look like one.
+    if (f && (p + f.size >= b.length || frame(p + f.size))) {
+      seconds += f.seconds;
+      p += f.size;
+    } else p++;
+  }
+  return seconds;
+}
+
 export function level(x) {
   if (x > 1.744140625) return 'strong';
   if (x > 0.151611328125) return 'possible';

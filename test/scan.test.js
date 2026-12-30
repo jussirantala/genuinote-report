@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { starts, SIZE, RATE, level, assess, prepare, csv } from '../web/analysis.js';
+import { starts, SIZE, RATE, level, assess, prepare, csv, mp3Seconds } from '../web/analysis.js';
 import { matches, digest, removeOriginal } from '../web/files.js';
 
 test('four disjoint windows; no short tracks or mixes', () => {
@@ -49,4 +49,13 @@ test('only the unchanged file at the reviewed location can be removed', async ()
   bytes = new Uint8Array([1,2]);
   await removeOriginal(root,item);
   assert.equal(removed,1);
+});
+
+test('an MP3 is as long as all its frames, also behind damage and a switch to mono', () => {
+  // 128 kbit/s at 44.1 kHz: 417 bytes and 1152 samples each. The last byte of the header says stereo or mono.
+  const frames = (n, mode) => Array.from({length:n}, () => [0xff,0xfb,0x90,mode,...Array(413).fill(0)]).flat();
+  const tag = [0x49,0x44,0x33,4,0,0,0,0,0,8,0xff,0xfb,0x90,0,0xff,0xfb,0x90,0];
+  const bytes = new Uint8Array([...tag,...frames(100,0),...Array(50).fill(0xff),...frames(200,0xc0)]).buffer;
+  assert(Math.abs(mp3Seconds(bytes) - 300*1152/44100) < 0.03);
+  assert.equal(mp3Seconds(new Uint8Array(1000).buffer), 0);
 });
