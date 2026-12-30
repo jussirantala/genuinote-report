@@ -1,7 +1,7 @@
 Genuinote Report · Created by @jussi.kiz (DJ J-Kiz)
 DJ J-Kiz · https://soundcloud.com/j-kiz
 KizLab Tampere · https://kizlab.fi/
-Virada Studio · https://virada.studio/
+ViradaDJ · https://viradadj.com/
 https://github.com/jussirantala/genuinote-report
 
 Independent library scanner. Not an official release of the Genuinote project.
